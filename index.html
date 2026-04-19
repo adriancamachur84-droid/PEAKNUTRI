@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEAK NUTRICIONAL — Tu Nutriólogo Personal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808;
+    --surface: #111111;
+    --card: #161616;
+    --border: #252525;
+    --green: #52B788;
+    --green-light: #74C99E;
+    --green-dark: #1A3D2B;
+    --green-pale: #0C1F14;
+    --gold: #C9A84C;
+    --text: #EDEDED;
+    --muted: #666666;
+    --white: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  header { background: #0A0A0A; border-bottom: 1px solid var(--border); padding: 22px 32px; display: flex; align-items: center; gap: 14px; }
+  .logo-icon { font-size: 26px; }
+  header h1 { font-family: 'DM Sans', sans-serif; color: var(--white); font-size: 1.4rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; }
+  header h1 span { color: var(--green); }
+  .header-badge { margin-left: auto; font-size: 0.7rem; color: var(--green); letter-spacing: 2px; text-transform: uppercase; border: 1px solid var(--green-dark); background: var(--green-pale); padding: 5px 12px; border-radius: 40px; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+
+  .hero { text-align: center; margin-bottom: 48px; }
+  .hero-eyebrow { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--green); margin-bottom: 16px; }
+  .hero h2 { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--white); line-height: 1.15; margin-bottom: 14px; }
+  .hero h2 em { color: var(--green); font-style: italic; }
+  .hero p { color: var(--muted); font-size: 0.95rem; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+  .form-card { background: var(--card); border-radius: 20px; padding: 36px; border: 1px solid var(--border); margin-bottom: 28px; }
+  .form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--white); margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+
+  .inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin-bottom: 24px; }
+  .input-group label { display: block; font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; }
+  .input-group { margin-bottom: 4px; }
+  .input-wrap { position: relative; }
+  .input-wrap input, .input-wrap select { width: 100%; padding: 14px 50px 14px 16px; border: 1px solid var(--border); border-radius: 12px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; color: var(--text); background: #0E0E0E; transition: border-color 0.2s; appearance: none; }
+  .input-wrap input:focus, .input-wrap select:focus { outline: none; border-color: var(--green); }
+  .input-wrap select option { background: #111; }
+  .unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 0.75rem; color: var(--muted); font-weight: 500; pointer-events: none; }
+
+  .section-label { font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 10px; margin-top: 20px; }
+  .options-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+  .option-chip { padding: 10px 18px; border: 1px solid var(--border); border-radius: 40px; font-size: 0.83rem; cursor: pointer; transition: all 0.2s; background: #0E0E0E; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+  .option-chip:hover { border-color: var(--green); color: var(--green); }
+  .option-chip.active { background: var(--green-pale); border-color: var(--green); color: var(--green); font-weight: 500; }
+
+  .supplements-toggle { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--green-pale); border: 1px solid var(--green-dark); border-radius: 12px; margin-bottom: 24px; cursor: pointer; }
+  .toggle-switch { width: 44px; height: 24px; background: #333; border-radius: 12px; position: relative; transition: background 0.2s; flex-shrink: 0; }
+  .toggle-switch.on { background: var(--green); }
+  .toggle-switch::after { content: ''; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: white; top: 2px; left: 2px; transition: left 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+  .toggle-switch.on::after { left: 22px; }
+  .toggle-text { font-size: 0.88rem; color: var(--green); font-weight: 500; }
+
+  .btn-calc { width: 100%; padding: 18px; background: var(--green); color: #050505; border: none; border-radius: 14px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; text-transform: uppercase; }
+  .btn-calc:hover { background: var(--green-light); transform: translateY(-1px); }
+  .btn-calc:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .loading { display: none; text-align: center; padding: 80px 20px; }
+  .loading.show { display: block; }
+  .spinner { width: 40px; height: 40px; border: 2px solid #222; border-top-color: var(--green); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 20px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading p { color: var(--muted); font-size: 0.88rem; letter-spacing: 1px; text-transform: uppercase; }
+
+  .results { display: none; }
+  .results.show { display: block; }
+
+  .error-message { background: #2A0808; border: 1px solid #5A2020; border-radius: 12px; padding: 16px; color: #FF6B6B; margin-bottom: 20px; display: none; }
+  .error-message.show { display: block; }
+
+  .protein-hero { background: linear-gradient(135deg, #0E1F16 0%, #111 60%); border: 1px solid var(--green-dark); border-radius: 20px; padding: 40px; text-align: center; margin-bottom: 20px; position: relative; overflow: hidden; }
+  .protein-hero::before { content: ''; position: absolute; width: 350px; height: 350px; background: radial-gradient(circle, var(--green) 0%, transparent 70%); opacity: 0.08; top: -120px; right: -80px; border-radius: 50%; }
+  .protein-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; color: var(--green); margin-bottom: 12px; }
+  .protein-amount { font-family: 'Playfair Display', serif; font-size: 5rem; color: var(--white); line-height: 1; font-weight: 700; }
+  .protein-unit { font-size: 1.6rem; color: var(--green); margin-left: 4px; }
+  .protein-sub { color: var(--muted); font-size: 0.85rem; margin-top: 12px; }
+
+  .section-card { background: var(--card); border-radius: 20px; padding: 28px; margin-bottom: 16px; border: 1px solid var(--border); }
+  .section-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--white); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .section-card .content { font-size: 0.9rem; line-height: 1.75; color: #AAA; }
+  .section-card .content ul { list-style: none; padding: 0; }
+  .section-card .content ul li { padding: 12px 0; border-bottom: 1px solid #1E1E1E; display: flex; gap: 14px; align-items: flex-start; }
+  .section-card .content ul li:last-child { border-bottom: none; }
+  .item-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-top: 7px; flex-shrink: 0; }
+  .item-dot.red { background: #FF5252; }
+  .item-dot.gold { background: var(--gold); }
+  .item-dot.blue { background: #4A9ECC; }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .tag { padding: 8px 16px; background: var(--green-pale); color: var(--green); border: 1px solid var(--green-dark); border-radius: 40px; font-size: 0.8rem; font-weight: 500; }
+  .tag.red { background: #1A0808; color: #FF6B6B; border-color: #3A1010; }
+  .tag.gold { background: #1A1508; color: var(--gold); border-color: #3A2E10; }
+
+  .snack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; margin-top: 6px; }
+  .snack-card { background: #0E0E0E; border: 1px solid var(--border); border-radius: 14px; padding: 18px 14px; text-align: center; transition: border-color 0.2s; }
+  .snack-card:hover { border-color: var(--green); }
+  .snack-emoji { font-size: 2rem; margin-bottom: 8px; }
+  .snack-name { font-size: 0.82rem; font-weight: 500; color: var(--text); }
+  .snack-cal { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+  .snack-tip { font-size: 0.7rem; color: #555; margin-top: 5px; }
+
+  .motivational-card { background: linear-gradient(135deg, #0C1F14, #111); border: 1px solid var(--green-dark); border-radius: 20px; padding: 28px; margin-bottom: 16px; }
+  .motivational-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-light); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .motivational-card p { color: #888; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; line-height: 1.8; }
+
+  .disclaimer { text-align: center; font-size: 0.75rem; color: #3A3A3A; margin-top: 36px; padding: 0 20px; line-height: 1.7; }
+  .btn-reset { display: block; margin: 28px auto 0; padding: 12px 32px; background: transparent; border: 1px solid var(--border); border-radius: 40px; font-size: 0.83rem; font-family: 'DM Sans', sans-serif; cursor: pointer; color: var(--muted); transition: all 0.2s; letter-spacing: 1px; text-transform: uppercase; }
+  .btn-reset:hover { border-color: var(--green); color: var(--green); }
+
+  @media (max-width: 560px) {
+    .protein-amount { font-size: 3.5rem; }
+    header h1 { font-size: 1rem; }
+    .header-badge { display: none; }
+    .hero h2 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="logo-icon">⚡</span>
+  <h1>PEAK <span>NUTRICIONAL</span></h1>
+  <span class="header-badge">Nutrición · Experto</span>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-eyebrow">Tu nutriólogo personal</div>
+    <h2>Come bien,<br><em>sin complicarte la vida.</em></h2>
+    <p>Descubre exactamente cuánta proteína necesitas y cómo obtenerla fácilmente — sin preparar comidas elaboradas.</p>
+  </div>
+
+  <div class="error-message" id="errorMsg"></div>
+
+  <div class="form-card" id="formSection">
+    <h3>🧍 Cuéntame sobre ti</h3>
+    <div class="inputs-grid">
+      <div class="input-group">
+        <label>Peso</label>
+        <div class="input-wrap">
+          <input type="number" id="peso" placeholder="70" min="30" max="250">
+          <span class="unit">kg</span>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Estatura</label>
+        <div class="input-wrap">
+          <input type="number" id="estatura" placeholder="170" min="100" max="250">
+          <span class="unit">cm</span>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Edad</label>
+        <div class="input-wrap">
+          <input type="number" id="edad" placeholder="30" min="10" max="100">
+          <span class="unit">años</span>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Sexo</label>
+        <div class="input-wrap">
+          <select id="sexo">
+            <option value="">Selecciona</option>
+            <option value="hombre">Hombre</option>
+            <option value="mujer">Mujer</option>
+          </select>
+          <span class="unit">▾</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Nivel de actividad física</div>
+    <div class="options-row" id="actividadOpts">
+      <button class="option-chip" data-val="sedentario">🛋️ Sedentario</button>
+      <button class="option-chip" data-val="ligero">🚶 Ligero</button>
+      <button class="option-chip" data-val="moderado">🏃 Moderado</button>
+      <button class="option-chip" data-val="activo">💪 Activo</button>
+    </div>
+
+    <div class="section-label">Objetivo</div>
+    <div class="options-row" id="objetivoOpts">
+      <button class="option-chip" data-val="mantener">⚖️ Mantener peso</button>
+      <button class="option-chip" data-val="bajar">📉 Bajar peso</button>
+      <button class="option-chip" data-val="subir">📈 Ganar músculo</button>
+    </div>
+
+    <div class="supplements-toggle" id="suppToggle" onclick="toggleSupp()">
+      <div class="toggle-switch" id="suppSwitch"></div>
+      <span class="toggle-text">Incluir recomendaciones de suplementos</span>
+    </div>
+
+    <button class="btn-calc" id="btnCalc" onclick="calcular()">Calcular mi plan ⚡</button>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p>Analizando tu perfil...</p>
+  </div>
+
+  <div class="results" id="results"></div>
+</div>
+
+<script>
+  let actividadVal = '';
+  let objetivoVal = '';
+  let suppEnabled = false;
+
+  document.querySelectorAll('#actividadOpts .option-chip').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('#actividadOpts .option-chip').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      actividadVal = btn.dataset.val;
+    });
+  });
+
+  document.querySelectorAll('#objetivoOpts .option-chip').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('#objetivoOpts .option-chip').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      objetivoVal = btn.dataset.val;
+    });
+  });
+
+  function toggleSupp() {
+    suppEnabled = !suppEnabled;
+    document.getElementById('suppSwitch').classList.toggle('on', suppEnabled);
+  }
+
+  function showError(message) {
+    const errorMsg = document.getElementById('errorMsg');
+    errorMsg.textContent = message;
+    errorMsg.classList.add('show');
+    setTimeout(() => {
+      errorMsg.classList.remove('show');
+    }, 5000);
+  }
+
+  async function calcular() {
+    var peso = parseFloat(document.getElementById('peso').value);
+    var estatura = parseFloat(document.getElementById('estatura').value);
+    var edad = parseFloat(document.getElementById('edad').value);
+    var sexo = document.getElementById('sexo').value;
+
+    if (!peso || !estatura || !edad || !sexo || !actividadVal || !objetivoVal) {
+      showError('Por favor completa todos los campos.');
+      return;
+    }
+
+    document.getElementById('formSection').style.display = 'none';
+    document.getElementById('loading').classList.add('show');
+    document.getElementById('results').classList.remove('show');
+    document.getElementById('btnCalc').disabled = true;
+
+    var imc = (peso / Math.pow(estatura / 100, 2)).toFixed(1);
+    var factorProteina = 1.2;
+    if (actividadVal === 'ligero') factorProteina = 1.4;
+    if (actividadVal === 'moderado') factorProteina = 1.6;
+    if (actividadVal === 'activo') factorProteina = 1.9;
+    if (objetivoVal === 'bajar') factorProteina += 0.1;
+    if (objetivoVal === 'subir') factorProteina += 0.3;
+    if (edad > 60) factorProteina += 0.1;
+    var proteina = Math.round(peso * factorProteina);
+
+    var suppLine = suppEnabled ? '- INCLUIR campo suplementos en el JSON' : '- NO incluir campo suplementos';
+
+    var esquemaSupp = suppEnabled
+      ? '"suplementos": [{"nombre": "string", "para_que": "string", "cuando": "string", "dosis": "string", "prioridad": "esencial u opcional"}],'
+      : '';
+
+    var prompt = 'Eres un nutriologo experto. El cliente tiene: Peso: ' + peso + 'kg, Estatura: ' + estatura + 'cm, Edad: ' + edad + ' anios, Sexo: ' + sexo + ', IMC: ' + imc + ', Actividad: ' + actividadVal + ', Objetivo: ' + objetivoVal + ', Proteina diaria: ' + proteina + 'g. ' + suppLine + '. Responde UNICAMENTE con un objeto JSON valido, sin texto adicional, sin markdown, sin bloques de codigo. El JSON debe tener exactamente estos campos: {"imc_comentario": "string", "distribucion_comidas": [{"comida": "string", "gramos": number, "ejemplo": "string"}], "fuentes_faciles": [{"alimento": "string", "porcion": "string", "proteinas": "string", "consejo": "string"}], "alimentos_prioritarios": ["string"], "que_evitar": [{"cosa": "string", "razon": "string"}], "snacks_saludables": [{"nombre": "string", "emoji": "string", "calorias": "string", "proteinas": "string", "tip": "string"}], ' + esquemaSupp + ' "habitos_clave": ["string"], "mensaje_motivacional": "string"}. Enfocate en opciones faciles de conseguir en Mexico, sin cocinar. Maximo 5 items por lista.';
+
+    try {
+      // Llamar a tu backend en lugar de directamente a la API
+      var response = await fetch('/api/calcular', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          prompt: prompt,
+          peso: peso,
+          estatura: estatura,
+          edad: edad,
+          sexo: sexo,
+          proteina: proteina,
+          imc: imc
+        })
+      });
+
+      var data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Error en la solicitud');
+      }
+
+      var info = data.result;
+      renderResults(info, proteina, imc);
+
+    } catch (e) {
+      console.error('ERROR:', e);
+      document.getElementById('loading').classList.remove('show');
+      document.getElementById('formSection').style.display = 'block';
+      document.getElementById('btnCalc').disabled = false;
+      showError('Error: ' + e.message + '. Por favor, intenta nuevamente.');
+    }
+  }
+
+  function renderResults(info, proteina, imc) {
+    document.getElementById('loading').classList.remove('show');
+
+    var suppHTML = '';
+    if (suppEnabled && info.suplementos && info.suplementos.length > 0) {
+      var suppItems = '';
+      for (var i = 0; i < info.suplementos.length; i++) {
+        var s = info.suplementos[i];
+        suppItems += '<li><div class="item-dot gold"></div><div><strong style="color:#DDD">' + s.nombre + '</strong> <span style="font-size:0.72rem;background:#1A1508;color:#C9A84C;padding:2px 10px;border-radius:20px;margin-left:8px;border:1px solid #3A2E10">' + s.prioridad + '</span><br>' + s.para_que + '<br><span style="color:#555;font-size:0.82rem;">⏰ ' + s.cuando + ' · ' + s.dosis + '</span></div></li>';
+      }
+      suppHTML = '<div class="section-card"><h3>💊 Suplementos recomendados</h3><div class="content"><ul>' + suppItems + '</ul></div></div>';
+    }
+
+    var distHTML = '';
+    for (var i = 0; i < info.distribucion_comidas.length; i++) {
+      var d = info.distribucion_comidas[i];
+      distHTML += '<li><div class="item-dot"></div><div><strong style="color:#DDD">' + d.comida + '</strong> — ' + d.gramos + 'g<br><span style="color:#555;font-size:0.84rem;">Ej: ' + d.ejemplo + '</span></div></li>';
+    }
+
+    var fuentesHTML = '';
+    for (var i = 0; i < info.fuentes_faciles.length; i++) {
+      var f = info.fuentes_faciles[i];
+      fuentesHTML += '<li><div class="item-dot blue"></div><div><strong style="color:#DDD">' + f.alimento + '</strong> · ' + f.porcion + ' = <strong style="color:var(--green)">' + f.proteinas + '</strong><br><span style="color:#555;font-size:0.84rem;">' + f.consejo + '</span></div></li>';
+    }
+
+    var priorHTML = '';
+    for (var i = 0; i < info.alimentos_prioritarios.length; i++) {
+      priorHTML += '<span class="tag">' + info.alimentos_prioritarios[i] + '</span>';
+    }
+
+    var evitarHTML = '';
+    for (var i = 0; i < info.que_evitar.length; i++) {
+      var q = info.que_evitar[i];
+      evitarHTML += '<li><div class="item-dot red"></div><div><strong style="color:#DDD">' + q.cosa + '</strong> — ' + q.razon + '</div></li>';
+    }
+
+    var snacksHTML = '';
+    for (var i = 0; i < info.snacks_saludables.length; i++) {
+      var s = info.snacks_saludables[i];
+      snacksHTML += '<div class="snack-card"><div class="snack-emoji">' + s.emoji + '</div><div class="snack-name">' + s.nombre + '</div><div class="snack-cal">' + s.calorias + ' · ' + s.proteinas + ' prot.</div><div class="snack-tip">' + s.tip + '</div></div>';
+    }
+
+    var habitosHTML = '';
+    for (var i = 0; i < info.habitos_clave.length; i++) {
+      habitosHTML += '<span class="tag gold">' + info.habitos_clave[i] + '</span>';
+    }
+
+    var html = '<div class="protein-hero"><div class="protein-label">Tu meta diaria de proteína</div><div class="protein-amount">' + proteina + '<span class="protein-unit">g</span></div><div class="protein-sub">IMC: ' + imc + ' · ' + info.imc_comentario + '</div></div>'
+      + '<div class="section-card"><h3>🕐 Cómo distribuirla en el día</h3><div class="content"><ul>' + distHTML + '</ul></div></div>'
+      + '<div class="section-card"><h3>🛒 Mejores fuentes (fácil de conseguir)</h3><div class="content"><ul>' + fuentesHTML + '</ul></div></div>'
+      + '<div class="section-card"><h3>⭐ Prioriza estos alimentos</h3><div class="content"><div class="tag-cloud">' + priorHTML + '</div></div></div>'
+      + '<div class="section-card"><h3>🚫 Qué evitar (o reducir)</h3><div class="content"><ul>' + evitarHTML + '</ul></div></div>'
+      + '<div class="section-card"><h3>🍿 Antojos sin culpa</h3><div class="content"><div class="snack-grid">' + snacksHTML + '</div></div></div>'
+      + suppHTML
+      + '<div class="section-card"><h3>✅ Hábitos clave</h3><div class="content"><div class="tag-cloud">' + habitosHTML + '</div></div></div>'
+      + '<div class="motivational-card"><h3>⚡ Peak Nutricional te dice...</h3><p>"' + info.mensaje_motivacional + '"</p></div>'
+      + '<div class="disclaimer">Esta información es orientativa y de carácter general.<br>Consulta con un profesional de la salud para recomendaciones personalizadas.</div>'
+      + '<button class="btn-reset" onclick="resetForm()">← Calcular de nuevo</button>';
+
+    var resultsEl = document.getElementById('results');
+    resultsEl.innerHTML = html;
+    resultsEl.classList.add('show');
+    resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function resetForm() {
+    document.getElementById('results').classList.remove('show');
+    document.getElementById('results').innerHTML = '';
+    document.getElementById('formSection').style.display = 'block';
+    document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('peso').value = '';
+    document.getElementById('estatura').value = '';
+    document.getElementById('edad').value = '';
+    document.getElementById('sexo').value = '';
+    actividadVal = '';
+    objetivoVal = '';
+    document.getElementById('btnCalc').disabled = false;
+    document.querySelectorAll('.option-chip').forEach(function(b) { b.classList.remove('active'); });
+  }
+</script>
+</body>
+</html>
